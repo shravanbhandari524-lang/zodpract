@@ -6,7 +6,9 @@ const studentSchema = z.object({
   age: z.number(),
   courses: z.enum(courses),
   paidFees: z.boolean(),
-  marks: z.array(z.number().min(35, "fail").max(100, "invalid marks")),
+  marks: z
+    .array(z.number().min(35, "fail").max(100, "invalid marks"))
+    .length(4),
   eligible: z.literal(true),
 });
 const student = {
@@ -14,7 +16,7 @@ const student = {
   age: 20,
   paidFees: true,
   courses: "bca",
-  marks: [100, 100, 90],
+  marks: [100, 100, 90, 40],
   eligible: true,
 };
 console.log(studentSchema.safeParse(student));
