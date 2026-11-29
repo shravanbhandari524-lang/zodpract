@@ -2,6 +2,7 @@ import { z } from "zod";
 import { fromError } from "zod-validation-error";
 const courses = ["bca", "bba", "bcom"];
 const studentSchema = z.object({
+  usn: z.string().includes("NNS"),
   name: z.string(),
   age: z.number(),
   courses: z.enum(courses),
@@ -12,6 +13,7 @@ const studentSchema = z.object({
   eligible: z.literal(true),
 });
 const student = {
+  usn: "NNS25BC090",
   name: "shravan",
   age: 20,
   paidFees: true,
@@ -27,7 +29,7 @@ const studentfalse = {
   age: 20,
   courses: "bca",
   paidFees: false,
-  marks: [110, 0, 0.1],
+  marks: [100, 100, 100, 100],
   eligible: true,
 };
 const temp = studentSchema.safeParse(studentfalse);
