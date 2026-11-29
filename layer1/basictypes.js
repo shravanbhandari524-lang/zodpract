@@ -1,11 +1,12 @@
 import { z } from "zod";
+import { fromError } from "zod-validation-error";
 const courses = ["bca", "bba", "bcom"];
 const studentSchema = z.object({
   name: z.string(),
   age: z.number(),
   courses: z.enum(courses),
   paidFees: z.boolean(),
-  marks: z.array(z.number()),
+  marks: z.array(z.number().min(35, "fail").max(100, "invalid marks")),
   eligible: z.literal(true),
 });
 const student = {
@@ -13,7 +14,7 @@ const student = {
   age: 20,
   paidFees: true,
   courses: "bca",
-  marks: [10, 0, 9],
+  marks: [100, 100, 90],
   eligible: true,
 };
 console.log(studentSchema.safeParse(student));
@@ -24,7 +25,12 @@ const studentfalse = {
   age: 20,
   courses: "bca",
   paidFees: false,
-  marks: [0, 0],
+  marks: [110, 0],
   eligible: true,
 };
-console.log(studentSchema.safeParse(studentfalse));
+const temp = studentSchema.safeParse(studentfalse);
+if (!temp.success) {
+  console.log(fromError(temp.error));
+} else {
+  console.log(studentSchema.parse(student));
+}
