@@ -25,6 +25,7 @@ console.log(studentSchema.safeParse(student));
 
 //false
 const studentfalse = {
+  usn: "NN25bc090",
   name: "shravan",
   age: 20,
   courses: "bca",
